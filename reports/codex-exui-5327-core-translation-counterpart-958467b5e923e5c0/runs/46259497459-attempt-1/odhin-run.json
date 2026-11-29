@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "reportType": "functional",
+  "rawBranch": "codex/EXUI-5327-core-translation-counterpart",
+  "branchSlug": "codex-exui-5327-core-translation-counterpart-958467b5e923e5c0",
+  "runKey": "46259497459-attempt-1",
+  "runId": "46259497459",
+  "runAttempt": "1",
+  "sha": "e19c74d1b860e1e6bfe6706db19f09f4de98b643",
+  "runUrl": "https://github.com/hmcts/rpx-xui-translation/actions/runs/46259497459/attempts/1",
+  "createdAt": "2026-11-29T11:56:52.598Z"
+}

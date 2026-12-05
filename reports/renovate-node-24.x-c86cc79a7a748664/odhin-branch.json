@@ -7,6 +7,18 @@
       "reportType": "functional",
       "rawBranch": "renovate/node-24.x",
       "branchSlug": "renovate-node-24.x-c86cc79a7a748664",
+      "runKey": "47538536482-attempt-1",
+      "runId": "47538536482",
+      "runAttempt": "1",
+      "sha": "7716bb10279665eb19cc525e70408558c536b18c",
+      "runUrl": "https://github.com/hmcts/rpx-xui-translation/actions/runs/47538536482/attempts/1",
+      "createdAt": "2026-12-05T15:53:10.359Z"
+    },
+    {
+      "schemaVersion": 2,
+      "reportType": "functional",
+      "rawBranch": "renovate/node-24.x",
+      "branchSlug": "renovate-node-24.x-c86cc79a7a748664",
       "runKey": "43200683161-attempt-1",
       "runId": "43200683161",
       "runAttempt": "1",

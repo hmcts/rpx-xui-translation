@@ -43,7 +43,7 @@
     "zone.js": "0.16.2"
   },
   "resolutions": {
-    "tar": "7.5.22",
+    "tar": "8.0.0",
     "qs": "^6.17.1"
   },
   "devDependencies": {

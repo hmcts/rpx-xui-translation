@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "reportType": "functional",
+  "rawBranch": "test/playwright-1-66-translation",
+  "branchSlug": "test-playwright-1-66-translation-a6b8a8f715c2b7cb",
+  "runKey": "49303057359-attempt-1",
+  "runId": "49303057359",
+  "runAttempt": "1",
+  "sha": "78afb8f87047337f0fbef0613da10669bc0db5b6",
+  "runUrl": "https://github.com/hmcts/rpx-xui-translation/actions/runs/49303057359/attempts/1",
+  "createdAt": "2026-12-14T14:00:40.921Z"
+}

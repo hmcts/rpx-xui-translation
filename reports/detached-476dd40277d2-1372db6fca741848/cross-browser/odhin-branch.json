@@ -1,0 +1,19 @@
+{
+  "rawBranch": "detached-476dd40277d2",
+  "slug": "detached-476dd40277d2-1372db6fca741848",
+  "reportType": "cross-browser",
+  "runs": [
+    {
+      "schemaVersion": 2,
+      "reportType": "cross-browser",
+      "rawBranch": "detached-476dd40277d2",
+      "branchSlug": "detached-476dd40277d2-1372db6fca741848",
+      "runKey": "49304017483-attempt-1",
+      "runId": "49304017483",
+      "runAttempt": "1",
+      "sha": "476dd40277d263dd240dc21ff43f0b1db3e948a1",
+      "runUrl": "https://github.com/hmcts/rpx-xui-translation/actions/runs/49304017483/attempts/1",
+      "createdAt": "2026-12-14T14:05:47.191Z"
+    }
+  ]
+}

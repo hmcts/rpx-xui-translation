@@ -7,6 +7,18 @@
       "reportType": "functional",
       "rawBranch": "master",
       "branchSlug": "master",
+      "runKey": "49307001200-attempt-1",
+      "runId": "49307001200",
+      "runAttempt": "1",
+      "sha": "b0ddc3853739d385d4a3fbf0fe43ccb4ed413c88",
+      "runUrl": "https://github.com/hmcts/rpx-xui-translation/actions/runs/49307001200/attempts/1",
+      "createdAt": "2026-12-14T14:20:05.378Z"
+    },
+    {
+      "schemaVersion": 2,
+      "reportType": "functional",
+      "rawBranch": "master",
+      "branchSlug": "master",
       "runKey": "44314794864-attempt-1",
       "runId": "44314794864",
       "runAttempt": "1",

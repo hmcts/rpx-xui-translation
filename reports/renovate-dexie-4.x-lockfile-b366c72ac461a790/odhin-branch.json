@@ -1,0 +1,18 @@
+{
+  "rawBranch": "renovate/dexie-4.x-lockfile",
+  "slug": "renovate-dexie-4.x-lockfile-b366c72ac461a790",
+  "runs": [
+    {
+      "schemaVersion": 2,
+      "reportType": "functional",
+      "rawBranch": "renovate/dexie-4.x-lockfile",
+      "branchSlug": "renovate-dexie-4.x-lockfile-b366c72ac461a790",
+      "runKey": "49510233991-attempt-1",
+      "runId": "49510233991",
+      "runAttempt": "1",
+      "sha": "9fa538a43d2999a2d4eb0068baf1b6cc2ab8f824",
+      "runUrl": "https://github.com/hmcts/rpx-xui-translation/actions/runs/49510233991/attempts/1",
+      "createdAt": "2026-12-15T09:43:25.561Z"
+    }
+  ]
+}

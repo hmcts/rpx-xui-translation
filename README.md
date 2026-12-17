@@ -76,7 +76,7 @@ Use the pinned toolchain:
 | Node.js | `24.22.2` in `.nvmrc` and CI; root engine requirement `>=24.22.2` |
 | Yarn | `4.5.3` through the root `packageManager` field |
 | Angular / CLI | Angular `20.3.31`, CLI `20.3.32`, installed locally |
-| Playwright | `1.64.1`, installed locally |
+| Playwright | `1.66.0`, installed locally |
 
 Select Node **before** running Corepack or Yarn. With an existing nvm installation:
 
@@ -189,15 +189,15 @@ The functional config starts the demo automatically at `http://127.0.0.1:4300/` 
 
 | Command | Scope | Expected executions |
 | --- | --- | --- |
-| `yarn test:e2e` | Seven functional smoke scenarios on Chromium; default local/CI lane | 7 |
-| `yarn playwright test` | Same scenarios on all three functional projects | 21 |
-| `yarn test:e2e:crossbrowser` | Advisory smoke on `smoke-firefox` and `smoke-webkit` | 14 |
+| `yarn test:e2e` | Nine functional smoke scenarios on Chromium, the default local and CI lane | 9 |
+| `yarn playwright test` | Same scenarios on all three functional projects | 27 |
+| `yarn test:e2e:crossbrowser` | Advisory smoke on `smoke-firefox` and `smoke-webkit` | 18 |
 | `yarn test:a11y` | Separate EN/CY axe advisory on `chromium-a11y` | 2 |
 | `yarn test:reporters` | Node checks for reporters, publisher, workflow contracts, selection and accessibility evidence | See runner summary |
 
-Twenty-one functional executions are seven scenarios across three browsers, not twenty-one distinct scenarios. Accessibility is excluded from the functional config.
+The three browsers each run the same nine functional scenarios, for 27 executions. Accessibility is excluded from the functional config.
 
-The smoke covers English defaults; the Welsh request/in-progress/fake-success states; cookie/cache restoration after reload without another translation request, followed by returning to English; fallback after a faked API failure; refresh of an expired Welsh IndexedDB entry; and retaining English after delayed Welsh success/failure, with cached Welsh reuse on returning. Unexpected page/console errors also fail the specs. This is demo/library integration evidence, not deployed-service validation.
+The smoke covers English defaults; the Welsh request/in-progress/fake-success states; cookie/cache restoration after reload without another translation request, followed by returning to English; fallback after a faked API failure; keyboard switching after the language control is replaced; Welsh cookie recovery when the cache is empty; refresh of an expired Welsh IndexedDB entry; and retaining English after delayed Welsh success/failure, with cached Welsh reuse on returning. Unexpected page/console errors also fail the specs. This is demo/library integration evidence, not deployed-service validation.
 
 `yarn test:reporters` also launches Chromium. Some checks deliberately run a failing inner test to prove error handling; judge the outer Node test summary and command exit status, not that controlled inner failure in isolation.
 

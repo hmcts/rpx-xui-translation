@@ -7,6 +7,18 @@
       "reportType": "functional",
       "rawBranch": "exui-3755-remove-unused-scripts",
       "branchSlug": "exui-3755-remove-unused-scripts-00c656e0cecd172c",
+      "runKey": "50040733734-attempt-1",
+      "runId": "50040733734",
+      "runAttempt": "1",
+      "sha": "ff6ad9274d28eb3b40e82e4943df6153984f465d",
+      "runUrl": "https://github.com/hmcts/rpx-xui-translation/actions/runs/50040733734/attempts/1",
+      "createdAt": "2026-12-17T11:22:04.804Z"
+    },
+    {
+      "schemaVersion": 2,
+      "reportType": "functional",
+      "rawBranch": "exui-3755-remove-unused-scripts",
+      "branchSlug": "exui-3755-remove-unused-scripts-00c656e0cecd172c",
       "runKey": "50040591425-attempt-1",
       "runId": "50040591425",
       "runAttempt": "1",

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "reportType": "functional",
+  "rawBranch": "fix/EXUI-5327-translation-facade-current-master-20261217",
+  "branchSlug": "fix-exui-5327-translation-facade-current-master-20261217-6c3ac6660aa4fc13",
+  "runKey": "50353337956-attempt-1",
+  "runId": "50353337956",
+  "runAttempt": "1",
+  "sha": "bc7e742d0f6bdefca04fd6bc62bf588758cd7110",
+  "runUrl": "https://github.com/hmcts/rpx-xui-translation/actions/runs/50353337956/attempts/1",
+  "createdAt": "2026-12-18T17:50:39.211Z"
+}

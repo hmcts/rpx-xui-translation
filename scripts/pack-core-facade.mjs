@@ -28,7 +28,7 @@ export function packCoreFacade({ root = repository, output = 'dist/core-facade' 
   assert.deepEqual(manifest, {
     name: 'rpx-xui-translation', version: '0.0.0-core-preview.0', private: true, type: 'module', license: 'MIT',
     exports: { '.': { types: './index.d.ts', default: './index.mjs' } }, files: ['index.mjs', 'index.d.ts', 'LICENCE'],
-    peerDependencies: { '@hmcts/rpx-xui-core-lib': '0.0.0' },
+    peerDependencies: { '@hmcts/rpx-xui-core-lib': '0.0.0 || ^0.1.0-alpha.1' },
   }, 'Facade manifest must retain private preview identity, canonical entries and exact Core ownership');
   for (const file of ['index.mjs', 'index.d.ts']) assert.equal(readFileSync(join(project, file), 'utf8'), forwarding, 'Facade entries must be canonical pure reexports');
   const repositoryLicenceSha256 = hash(readFileSync(join(root, 'LICENCE')));

@@ -34,6 +34,14 @@ test('packs unchanged facade source and retains artifact/source provenance', t =
   assert.throws(() => packCoreFacade(options), /exist/i);
 });
 
+test('declares the current private Core peer and the selected public prerelease range', t => {
+  const options = fixture(t);
+  const manifest = JSON.parse(readFileSync(join(options.root, project, 'package.json'), 'utf8'));
+  assert.equal(manifest.peerDependencies['@hmcts/rpx-xui-core-lib'], '0.0.0 || ^0.1.0-alpha.1');
+  const result = packCoreFacade(options);
+  assert.equal(result.dirty, false);
+});
+
 test('records a dirty counterpart checkout honestly', t => {
   const options = fixture(t);
   writeFileSync(join(options.root, 'uncommitted-note'), 'synthetic');
@@ -45,7 +53,7 @@ for (const [name, mutate] of [
   ['production version', p => { p.version = '1.2.18'; }],
   ['wrong package name', p => { p.name = 'another-package'; }],
   ['runtime dependency', p => { p.dependencies = { dexie: '4.4.7' }; }],
-  ['different Core peer', p => { p.peerDependencies['@hmcts/rpx-xui-core-lib'] = '^0.0.0'; }],
+  ['different Core peer', p => { p.peerDependencies['@hmcts/rpx-xui-core-lib'] = '^0.2.0'; }],
   ['noncanonical runtime entry', p => { p.exports['.'].default = './another.mjs'; }],
 ]) {
   test(`rejects ${name} before creating package output`, t => {

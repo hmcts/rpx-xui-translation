@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "reportType": "functional",
+  "rawBranch": "renovate/angularmaterial-monorepo",
+  "branchSlug": "renovate-angularmaterial-monorepo-38bc888fa0b98d37",
+  "runKey": "50354125808-attempt-1",
+  "runId": "50354125808",
+  "runAttempt": "1",
+  "sha": "d603388f7bcc27b787cbe4f4903eedb2a891ee3d",
+  "runUrl": "https://github.com/hmcts/rpx-xui-translation/actions/runs/50354125808/attempts/1",
+  "createdAt": "2026-12-18T17:55:33.012Z"
+}

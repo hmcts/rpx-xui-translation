@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "reportType": "functional",
+  "rawBranch": "renovate/luxon-3.x-lockfile",
+  "branchSlug": "renovate-luxon-3.x-lockfile-1988c466a8d2c233",
+  "runKey": "50354181309-attempt-1",
+  "runId": "50354181309",
+  "runAttempt": "1",
+  "sha": "215c9d52a54647ca9f35d8c50cc206c440ef5ba4",
+  "runUrl": "https://github.com/hmcts/rpx-xui-translation/actions/runs/50354181309/attempts/1",
+  "createdAt": "2026-12-18T17:56:18.978Z"
+}

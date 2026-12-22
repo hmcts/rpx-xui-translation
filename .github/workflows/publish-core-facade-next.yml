@@ -1,0 +1,97 @@
+name: Publish Core translation facade prerelease
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_commit:
+        description: Reviewed merged master commit
+        required: true
+        type: string
+      core_integrity:
+        description: Public npm Core 0.1.0-alpha.1 dist.integrity
+        required: true
+        type: string
+      facade_sha256:
+        description: Reviewed facade tarball SHA-256
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish-next:
+    if: github.ref == 'refs/heads/master' && github.sha == inputs.release_commit
+    runs-on: ubuntu-24.04
+    environment: translation-core-facade-npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24.22.2
+          registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
+      - name: Pin npm for packing and trusted publishing
+        run: |
+          npm i -g npm@11.5.1
+          test "$(npm --version)" = '11.5.1'
+      - name: Verify source and public Core artifact
+        env:
+          EXPECTED_RELEASE_COMMIT: ${{ inputs.release_commit }}
+          EXPECTED_CORE_INTEGRITY: ${{ inputs.core_integrity }}
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_RELEASE_COMMIT"
+          npm view @hmcts/rpx-xui-core-lib@0.1.0-alpha.1 dist.integrity --json > "$RUNNER_TEMP/core-integrity.json"
+          node -e 'const fs=require("node:fs"); const actual=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if (!actual || actual !== process.env.EXPECTED_CORE_INTEGRITY) process.exit(1)' "$RUNNER_TEMP/core-integrity.json"
+      - name: Verify private preview controls and pack public facade
+        env:
+          EXPECTED_FACADE_SHA256: ${{ inputs.facade_sha256 }}
+        run: |
+          set -euo pipefail
+          node --test scripts/core-facade.test.mjs scripts/release-core-facade.test.mjs
+          node scripts/pack-release-core-facade.mjs "$RUNNER_TEMP/facade" > "$RUNNER_TEMP/facade.json"
+          node -e 'const fs=require("node:fs"); const p=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(p.name!=="rpx-xui-translation"||p.version!=="1.2.21-core-alpha.1"||p.peer!=="^0.1.0-alpha.1"||p.sha256!==process.env.EXPECTED_FACADE_SHA256)process.exit(1)' "$RUNNER_TEMP/facade.json"
+      - name: Prove installed public Core and old-name identity
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          printf '{"private":true,"type":"module"}\n' > package.json
+          npm install --ignore-scripts --no-audit --no-fund --package-lock=false \
+            @hmcts/rpx-xui-core-lib@0.1.0-alpha.1 \
+            "$RUNNER_TEMP/facade/rpx-xui-translation-1.2.21-core-alpha.1.tgz"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import * as oldName from 'rpx-xui-translation';
+          import * as core from '@hmcts/rpx-xui-core-lib/i18n';
+          assert.ok(Object.keys(core).length > 0);
+          assert.deepEqual(Object.keys(oldName).sort(), Object.keys(core).sort());
+          for (const key of Object.keys(core)) assert.strictEqual(oldName[key], core[key], key);
+          assert.strictEqual(oldName.RpxTranslationService, core.RpxTranslationService);
+          NODE
+          npm ls rpx-xui-translation @hmcts/rpx-xui-core-lib --all
+      - name: Refuse an existing release version
+        run: |
+          set -euo pipefail
+          npm view rpx-xui-translation versions --json > "$RUNNER_TEMP/versions.json"
+          node -e 'const fs=require("node:fs"); const versions=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(versions.includes("1.2.21-core-alpha.1"))process.exit(1)' "$RUNNER_TEMP/versions.json"
+      - name: Require protected environment release enablement
+        env:
+          # Owners set this only on the protected translation-core-facade-npm environment.
+          TRANSLATION_FACADE_PUBLISH_ENABLED: ${{ vars.TRANSLATION_FACADE_PUBLISH_ENABLED }}
+        run: node scripts/verify-release-enable.mjs
+      - name: Publish verified facade to npm next with OIDC
+        run: |
+          set -euo pipefail
+          unset NODE_AUTH_TOKEN
+          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc-noauth"
+          printf 'registry=https://registry.npmjs.org/\n' > "$NPM_CONFIG_USERCONFIG"
+          npm publish "$RUNNER_TEMP/facade/rpx-xui-translation-1.2.21-core-alpha.1.tgz" \
+            --access public --tag next --provenance --ignore-scripts
